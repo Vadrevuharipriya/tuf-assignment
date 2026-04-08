@@ -1,0 +1,456 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background: #f0f2f5;
+  perspective: 1000px;
+}
+
+.outerWrapper {
+  max-width: 700px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.spiralBinder {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 40px;
+  margin-bottom: -15px;
+  z-index: 10;
+}
+
+.spiralLoop {
+  width: 8px;
+  height: 30px;
+  background: linear-gradient(to bottom, #d2d0d0, #8a8383, #d3d1d1);
+  border-radius: 4px;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.15);
+}
+
+.calendarPaper {
+  max-width: 700px;
+  width: 100%;
+  max-height: 90vh;
+  background: white;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+.heroSection {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.imageWrapper {
+  position: relative;
+  height: 180px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zigzagOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.zigzagSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.monthYearOverlay {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  text-align: right;
+  color: white;
+  z-index: 3;
+}
+
+.overlayYear {
+  font-size: 1.8rem;
+  font-weight: 400;
+  display: block;
+  line-height: 1;
+}
+
+.overlayMonth {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Main Content Grid */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  background: white;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Notes Section */
+.notesSection {
+  padding: 25px;
+  border-right: 1px solid #f0f0f0;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+}
+
+.sectionTitle {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #666;
+  margin-bottom: 20px;
+  text-transform: capitalize;
+}
+
+.linedPaper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.noteInputArea {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 5;
+}
+
+.noteTextarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 8px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: none;
+  background: white;
+  z-index: 2;
+}
+
+.addButton {
+  padding: 6px 12px;
+  background: #3498db;
+  color: white;
+  border: none;
+  outline: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.addButton:focus {
+  outline: none;
+}
+
+.notesList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+  position: relative;
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.noteItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #4e8de6;
+  transition: background-color 0.2s ease;
+}
+
+.noteItem p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #333;
+  line-height: 1.4;
+  flex: 1;
+  padding-right: 15px;
+}
+
+.deleteBtn {
+  background: transparent;
+  border: none;
+  color: #bbb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.deleteBtn:hover {
+  color: #e74c3c;
+  background-color: #fff5f5;
+}
+
+.bgLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.line {
+  height: 25px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Calendar Section */
+.calendarSection {
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendarControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.currentView {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.navBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f8;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.navBtn:hover {
+  background: #3498db;
+  color: white;
+}
+
+.weekdayHeader {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 10px;
+}
+
+.weekdayHeader span {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #999;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.dayCell {
+  aspect-ratio: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  transition: all 0.2s;
+  position: relative;
+  color: #000;
+}
+
+.weekend {
+  color: #3498db;
+}
+
+.dayCell:hover {
+  background: #f0f7ff;
+}
+
+.otherMonth {
+  color: #bbb;
+}
+
+.today {
+  color: #3498db;
+  font-weight: 800;
+  border: 1px solid rgba(52, 152, 219, 0.4);
+}
+
+.selected {
+  background: #3498db !important;
+  color: white !important;
+}
+
+.inRange {
+  background: rgba(52, 152, 219, 0.1);
+  border-radius: 0;
+}
+
+.rangeStart {
+  border-radius: 4px 0 0 4px;
+}
+
+.rangeEnd {
+  border-radius: 0 4px 4px 0;
+}
+
+.selectionFooter {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 15px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.rangeInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #3498db;
+  font-size: 0.95rem;
+  font-weight: 500;
+  min-height: 36px;
+}
+
+.rangeInfo span {
+  letter-spacing: 0.2px;
+}
+
+.clearBtn {
+  margin-left: 15px;
+  background: #e9f4ff;
+  border: 1.5px solid #e9ecef;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #495057;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.clearBtn:hover {
+  background: #3498db;
+  color: #ffffff;
+  border-color: #2b98c0;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #777;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 850px) {
+  .calendarPaper {
+    max-height: none;
+    max-width: 500px;
+  }
+  
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .notesSection {
+    border-right: none;
+    border-top: 1px solid #f0f0f0;
+    padding: 20px;
+    order: 2;
+  }
+
+  .calendarSection {
+    padding: 20px;
+    order: 1;
+  }
+
+  .imageWrapper {
+    height: 180px;
+  }
+
+  .overlayMonth {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: 30px 10px 10px;
+  }
+
+  .spiralBinder {
+    gap: 8px;
+  }
+
+  .spiralLoop {
+    width: 6px;
+    height: 25px;
+  }
+
+  .dayCell {
+    font-size: 0.85rem;
+  }
+
+  .overlayMonth {
+    font-size: 1.5rem;
+  }
+}
